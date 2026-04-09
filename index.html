@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>John Heejun Lee — Web3 GTM & Korea Market Expert</title>
+<meta name="description" content="Web3 GTM Strategist helping global protocols win in Korea & APAC. CMO at ium Labs. Ex-KuCoin, Camelot DEX, Outlier Ventures.">
+<meta property="og:title" content="John Heejun Lee">
+<meta property="og:description" content="Web3 GTM Strategist · Korea Market Expert · CMO at ium Labs">
+<meta property="og:image" content="og-image.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="John Heejun Lee">
+<meta name="twitter:description" content="Web3 GTM Strategist · Korea Market Expert">
+<meta name="twitter:image" content="og-image.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🖥️</text></svg>">
+<meta name="theme-color" content="#000000">
+<style>
+@font-face { font-family: 'SF Pro Text'; src: url('https://framerusercontent.com/assets/nBTqkRqUvLAXnLiEsHruI3kmoQ.otf') format('opentype'); font-weight: 400; }
+@font-face { font-family: 'SF Pro Text Medium'; src: url('https://framerusercontent.com/assets/05qfQ2PdaL5siP0M6SLuksFcXLE.woff2') format('woff2'); font-weight: 500; }
+@font-face { font-family: 'SF Pro Text Bold'; src: url('https://framerusercontent.com/assets/4GMgj9JfURe3vdi3jsgvu9OLNok.woff2') format('woff2'); font-weight: 700; }
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  width: 100vw; height: 100vh; overflow: hidden;
+  font-family: 'SF Pro Text', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background: #fff;
+  user-select: none; cursor: default;
+}
+
+/* ═══ WALLPAPER ═══ */
+.wallpaper { position: absolute; inset: 0; z-index: 1; overflow: hidden; }
+.wallpaper img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+
+/* White BG overlay */
+.white-bg {
+  position: absolute; inset: 0; z-index: 1;
+  background: #fff; border-radius: 15px;
+  opacity: 0.1; box-shadow: rgba(0,0,0,0.25) 1px 2px 3px;
+}
+
+/* ═══ DESKTOP ═══ */
+.desktop { position: absolute; inset: 0; z-index: 5; }
+
+/* ═══ ICONS ═══ */
+.icon {
+  position: absolute; display: flex; flex-direction: column;
+  align-items: center; gap: 5px; cursor: grab;
+  -webkit-touch-callout: none; touch-action: none;
+  transform: translate(-50%, -50%); outline: none;
+}
+.icon-cover {
+  border-radius: 2px; overflow: hidden; position: relative;
+  transition: width 0.2s ease, height 0.2s ease;
+}
+.icon-sq .icon-cover { width: 60px; height: 60px; }
+.icon-sq:hover .icon-cover { width: 70px; height: 70px; }
+.icon-land .icon-cover { width: 119px; height: 60px; }
+.icon-land:hover .icon-cover { width: 139px; height: 70px; }
+.icon-wide .icon-cover { width: 145px; height: 60px; }
+.icon-wide:hover .icon-cover { width: 169px; height: 70px; }
+
+.icon-cover img, .icon-cover .ph {
+  width: 100%; height: 100%; object-fit: cover; display: block; border-radius: inherit;
+}
+.icon-cover .ph {
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 14px; color: #fff;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+.icon:hover { z-index: 2; }
+.icon-label {
+  font-family: 'SF Pro Text Bold', -apple-system, sans-serif;
+  font-size: 13px; font-weight: 400; color: #fffefc;
+  text-transform: uppercase; text-align: center;
+  text-shadow: rgba(0,0,0,0.5) 1px 1px 2px;
+  letter-spacing: 0em; line-height: 1.2em; white-space: pre;
+}
+
+/* ═══ DOCK ═══ */
+.dock-wrap {
+  position: absolute; bottom: 50px; left: 50%;
+  transform: translateX(-50%); z-index: 10;
+}
+.dock {
+  display: flex; align-items: center; gap: 15px;
+  padding: 10px 20px; border-radius: 20px;
+}
+.dock-group { display: flex; align-items: center; gap: 15px; }
+.dock-sep { width: 1px; height: 48px; position: relative; }
+.dock-sep::after { content: ''; position: absolute; inset: 0; background: rgba(214,214,214,0.5); border-radius: 1px; }
+.dock-icon {
+  width: 48px; height: 48px; cursor: pointer; overflow: hidden;
+  border-radius: 10px; transition: transform 0.2s cubic-bezier(0.34,1.56,0.64,1); flex-shrink: 0;
+  position: relative;
+}
+.dock-icon img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.dock-icon:hover { transform: scale(1.3) translateY(-8px); }
+.dock-icon::before {
+  content: attr(data-tip); position: absolute; top: -32px; left: 50%;
+  transform: translateX(-50%); background: rgba(0,0,0,0.75); color: #fff;
+  font-size: 11px; font-weight: 500; padding: 3px 10px; border-radius: 4px;
+  white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.15s;
+}
+.dock-icon:hover::before { opacity: 1; }
+
+/* ═══ WINDOWS (no overlay — real macOS multi-window) ═══ */
+
+/* ═══ INFO WINDOW — bychudy exact ═══ */
+.info-win {
+  position: fixed; width: 40%; height: 60vh;
+  border-radius: 10px; overflow: hidden;
+  cursor: grab; will-change: transform; z-index: 20;
+  display: none; flex-direction: column;
+  background: rgb(239, 235, 234);
+  border: 1px solid rgba(0,0,0,0.25);
+  box-shadow: rgba(0,0,0,0.25) 1px 2px 3px 0px;
+}
+.info-win:active { cursor: grabbing; }
+
+/* Titlebar */
+.info-top {
+  background: rgb(239, 235, 234);
+  padding: 10px 10px 0;
+  display: flex; flex-direction: column; gap: 7px;
+  width: 100%; z-index: 10; flex-shrink: 0;
+}
+.info-top-row {
+  display: flex; align-items: center; gap: 15px; width: 100%;
+}
+.info-dots { display: flex; gap: 7px; cursor: pointer; align-items: center; height: 16px; }
+.info-dot { width: 12px; height: 12px; border-radius: 50%; }
+.dot-red { background: rgb(224, 101, 81); }
+.dot-yellow { background: rgb(236, 185, 68); }
+.dot-green { background: rgb(98, 187, 75); }
+.dot-red:hover { background: rgb(204, 81, 61); }
+
+.info-top-title {
+  flex: 1; font-family: 'SF Pro Text', -apple-system, sans-serif;
+  font-size: 14px; font-weight: 400; line-height: 1em;
+  color: #000; white-space: pre-wrap; word-break: break-word;
+}
+.info-sep { height: 1px; width: 100%; background: rgba(0,0,0,0.25); }
+
+/* Scrollable body */
+.info-scroll {
+  flex: 1; overflow: auto; width: 100%; z-index: 9;
+  background: rgb(239, 235, 234);
+  -ms-overflow-style: none; scrollbar-width: none;
+}
+.info-scroll::-webkit-scrollbar { display: none; }
+
+.info-body {
+  background: rgb(239, 235, 234);
+  padding: 15px; display: flex; flex-direction: column;
+  gap: 12px; width: 100%;
+}
+
+/* Header: icon + title */
+.info-header {
+  display: flex; gap: 10px; align-items: center; width: 100%;
+}
+.info-icon {
+  width: 50px; height: 50px; border-radius: 2px; overflow: hidden; flex-shrink: 0;
+}
+.info-icon img, .info-icon .ph {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+}
+.info-icon .ph {
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 14px; color: #fff;
+}
+.info-titles { flex: 1; display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.info-name {
+  font-family: 'SF Pro Text Bold', -apple-system, sans-serif;
+  font-size: 14px; font-weight: 700; line-height: 1.2em; color: #000;
+}
+.info-sub {
+  font-family: 'SF Pro Text', -apple-system, sans-serif;
+  font-size: 14px; font-weight: 400; line-height: 1.2em; color: #000;
+}
+
+/* Description */
+.info-desc-box {
+  background: rgb(255, 255, 255);
+  padding: 8px 10px; width: 100%;
+  border: 1px solid rgba(0,0,0,0.08);
+  border-radius: 2px;
+}
+.info-desc {
+  font-family: 'SF Pro Text', -apple-system, sans-serif;
+  font-size: 13px; font-weight: 400; color: #000;
+  line-height: 1.6; white-space: pre-wrap; word-break: break-word;
+}
+
+/* Section headers (Details, Preview, Credits) */
+.info-section {
+  display: flex; align-items: center; gap: 6px; width: 100%; cursor: pointer;
+  margin-top: 4px;
+}
+.info-chevron { width: 9px; height: 5px; flex-shrink: 0; }
+.info-section-label {
+  font-family: 'SF Pro Text Bold', -apple-system, sans-serif;
+  font-size: 14px; font-weight: 700; line-height: 1em; color: #000;
+}
+
+/* Details info row */
+.info-detail-row {
+  display: flex; gap: 6px; padding-left: 18px; width: 100%;
+}
+.info-detail-label {
+  font-family: 'SF Pro Text', -apple-system, sans-serif;
+  font-size: 14px; font-weight: 400; line-height: 1.4em; color: #000;
+  white-space: pre;
+}
+.info-detail-value {
+  flex: 1; font-family: 'SF Pro Text', -apple-system, sans-serif;
+  font-size: 14px; font-weight: 400; line-height: 1.4em; color: #000;
+  white-space: pre-wrap; word-break: break-word;
+}
+
+/* Preview photos */
+.info-photos {
+  padding: 10px 0; display: flex; flex-direction: column;
+  gap: 10px; width: 100%;
+}
+.info-photo {
+  width: 100%; overflow: hidden;
+  position: relative;
+}
+.info-photo img { width: 100%; height: auto; object-fit: cover; display: block; }
+.info-photo .ph {
+  width: 100%; aspect-ratio: 4/3; display: flex;
+  align-items: center; justify-content: center;
+  font-size: 32px;
+}
+.info-photo-row {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 10px; width: 100%;
+}
+.info-photo-row .info-photo .ph { aspect-ratio: 1/1; }
+
+/* Credits row */
+.info-credits-row {
+  display: flex; gap: 5px; padding-left: 15px; width: 100%;
+}
+
+/* ═══ NOTES WINDOW ═══ */
+.notes-win {
+  position: fixed; width: 50%; height: 65vh;
+  border-radius: 10px; overflow: hidden;
+  cursor: grab; will-change: transform; z-index: 20;
+  display: none; flex-direction: column;
+  background: rgb(239, 235, 234);
+  border: 1px solid rgba(0,0,0,0.25);
+  box-shadow: rgba(0,0,0,0.25) 1px 2px 3px 0px;
+}
+.notes-win:active { cursor: grabbing; }
+
+.notes-layout {
+  display: flex; flex: 1; overflow: hidden;
+}
+
+/* Left sidebar */
+.notes-sidebar {
+  width: 140px; flex-shrink: 0;
+  background: rgb(239, 235, 234);
+  border-right: 1px solid rgba(0,0,0,0.15);
+  display: flex; flex-direction: column;
+  padding: 6px 0;
+}
+.notes-tab {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 14px;
+  font-family: 'SF Pro Text', -apple-system, sans-serif;
+  font-size: 14px; font-weight: 400; color: #000;
+  border: none; background: none; cursor: pointer; text-align: left;
+  border-radius: 0; transition: all 0.12s; width: 100%;
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+}
+.notes-tab:hover { background: rgba(0,0,0,0.03); }
+.notes-tab.active { font-weight: 500; }
+.notes-tab-count {
+  font-size: 13px; color: rgba(0,0,0,0.35);
+  font-family: 'SF Pro Text', sans-serif;
+}
+
+/* Right content */
+.notes-scroll {
+  flex: 1; overflow: auto; background: #fff;
+  -ms-overflow-style: none; scrollbar-width: none;
+}
+.notes-scroll::-webkit-scrollbar { display: none; }
+
+.notes-body {
+  padding: 20px; color: #000;
+  font-family: 'SF Pro Text', -apple-system, sans-serif;
+  font-size: 14px; font-weight: 400;
+}
+.notes-panel { display: none; }
+.notes-panel.active { display: block; }
+
+/* About */
+.about-bio {
+  font-size: 14px; line-height: 1.6; color: #000;
+  margin-bottom: 20px;
+  font-family: 'SF Pro Text', -apple-system, sans-serif;
+}
+
+.about-section-label {
+  font-size: 14px; color: #000; margin: 20px 0 12px;
+  font-family: 'SF Pro Text', -apple-system, sans-serif;
+}
+
+.skill-item {
+  display: flex; align-items: center; gap: 8px;
+  padding: 4px 0; font-size: 14px; color: #000;
+  font-family: 'SF Pro Text', -apple-system, sans-serif;
+  line-height: 1.4;
+}
+.skill-check {
+  width: 20px; height: 20px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+}
+
+/* CV */
+.cv-section-title {
+  font-family: 'SF Pro Text Bold', sans-serif;
+  font-size: 12px; text-transform: uppercase;
+  color: rgba(0,0,0,0.4); margin-bottom: 10px; margin-top: 18px;
+  letter-spacing: 0.5px;
+}
+.cv-section-title:first-child { margin-top: 0; }
+.cv-entry {
+  padding: 8px 0; border-bottom: 1px solid rgba(0,0,0,0.06);
+  display: flex; gap: 12px;
+}
+.cv-year { color: rgba(0,0,0,0.4); width: 60px; flex-shrink: 0; font-size: 13px; }
+.cv-role { font-size: 14px; color: #000; }
+.cv-company { font-size: 13px; color: rgb(46, 98, 209); }
+.cv-clients { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.cv-client {
+  width: 34px; height: 34px; border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 7px; font-weight: 700; color: #fff;
+}
+
+/* Interests */
+.interests-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+.interest-item { aspect-ratio: 1; border-radius: 8px; overflow: hidden; position: relative; }
+.interest-item .ph {
+  width: 100%; height: 100%; display: flex;
+  align-items: center; justify-content: center; font-size: 24px;
+}
+.interest-caption {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: linear-gradient(transparent, rgba(0,0,0,0.6));
+  color: #fff; font-size: 9px; font-weight: 600; padding: 14px 6px 4px;
+}
+
+/* ═══ ERROR DIALOG ═══ */
+.error-dialog {
+  position: fixed; width: 350px; border-radius: 10px; overflow: hidden;
+  z-index: 20; display: none; background: rgb(239, 235, 234);
+  border: 1px solid rgba(0,0,0,0.25); box-shadow: rgba(0,0,0,0.25) 1px 2px 3px;
+  text-align: center; padding: 20px;
+}
+.error-icon-wrap { width: 48px; height: 48px; margin: 0 auto 10px; }
+.error-icon-wrap img { width: 100%; height: 100%; object-fit: contain; }
+.error-title {
+  font-family: 'SF Pro Text Bold', sans-serif;
+  font-size: 13px; color: #000; margin-bottom: 6px;
+}
+.error-msg { font-size: 12px; color: rgb(122,122,122); line-height: 1.5; margin-bottom: 14px; }
+.error-btns { display: flex; gap: 8px; justify-content: center; }
+.err-btn {
+  padding: 5px 10px; border-radius: 3px; border: none;
+  font-family: 'SF Pro Text Medium', sans-serif;
+  font-size: 12px; cursor: pointer; color: #fff;
+  background: rgb(46, 98, 209); transition: background 0.15s;
+}
+.err-btn:hover { background: rgb(56, 108, 219); }
+.err-btn.secondary { background: rgba(0,0,0,0.15); color: #000; }
+.err-btn.secondary:hover { background: rgba(0,0,0,0.2); }
+
+/* ═══ RESPONSIVE ═══ */
+@media (max-width: 809px) {
+  .info-win, .notes-win { width: 85%; }
+  .notes-sidebar { width: 110px; }
+  .notes-tab { font-size: 11px; padding: 5px 8px; }
+  .dock-wrap { bottom: unset; left: 25px; top: 50%; transform: translateY(-50%); }
+  .dock { flex-direction: column; padding: 20px 10px; gap: 0; }
+  .dock-group { flex-direction: column; gap: 0; }
+  .dock-sep { width: 41px; height: 1px; }
+}
+</style>
+</head>
+<body>
+
+<div class="wallpaper"><img src="wallpaper.jpg" alt=""></div>
+<div class="white-bg"></div>
+
+<!-- ═══ DESKTOP ICONS ═══ -->
+<div class="desktop" id="desktop">
+  <div class="icon icon-land" style="top:17%;left:66%;" onclick="openWin('ium')"><div class="icon-cover"><div class="ph" style="background:linear-gradient(135deg,#4a00e0,#8e2de2);">iL</div></div><div class="icon-label">ium Labs</div></div>
+  <div class="icon icon-sq" style="top:22%;left:24%;" onclick="openWin('outlier')"><div class="icon-cover"><div class="ph" style="background:linear-gradient(135deg,#7f00ff,#e100ff);">OV</div></div><div class="icon-label">Outlier Ventures</div></div>
+  <div class="icon icon-sq" style="top:20%;left:59%;" onclick="openWin('kucoin')"><div class="icon-cover"><div class="ph" style="background:linear-gradient(135deg,#00b09b,#2ecc71);">KC</div></div><div class="icon-label">KuCoin Korea</div></div>
+  <div class="icon icon-sq" style="top:23%;left:33%;" onclick="openWin('camelot')"><div class="icon-cover"><div class="ph" style="background:linear-gradient(135deg,#f2994a,#f2c94c);">CD</div></div><div class="icon-label">Camelot DEX</div></div>
+  <div class="icon icon-sq" style="top:28%;left:39%;" onclick="openWin('fundshing')"><div class="icon-cover"><div class="ph" style="background:linear-gradient(135deg,#0052d4,#4364f7);">FS</div></div><div class="icon-label">Fundshing RWA</div></div>
+  <div class="icon icon-sq" style="top:33%;left:21%;" onclick="openWin('cex')"><div class="icon-cover"><div class="ph" style="background:linear-gradient(135deg,#fc4a1a,#f7b733);">⬆</div></div><div class="icon-label">CEX Listings</div></div>
+  <div class="icon icon-sq" style="top:33%;left:61%;" onclick="openWin('katusa')"><div class="icon-cover"><div class="ph" style="background:linear-gradient(135deg,#2c3e50,#4ca1af);font-size:18px;">🎖</div></div><div class="icon-label">KATUSA</div></div>
+  <div class="icon icon-wide" style="top:36%;left:78%;" onclick="openWin('ium')"><div class="icon-cover"><div class="ph" style="background:linear-gradient(135deg,#e44d26,#ff6347);font-size:12px;">APTOS</div></div><div class="icon-label">Aptos</div></div>
+  <div class="icon icon-sq" style="top:40%;left:82%;" onclick="openWin('ium')"><div class="icon-cover"><div class="ph" style="background:linear-gradient(135deg,#11998e,#38ef7d);font-size:11px;">PEAQ</div></div><div class="icon-label">Peaq DePIN</div></div>
+  <div class="icon icon-sq" style="top:42%;left:27%;" onclick="openWin('ium')"><div class="icon-cover"><div class="ph" style="background:linear-gradient(135deg,#ff416c,#ff4b2b);font-size:11px;">KITE</div></div><div class="icon-label">Kite</div></div>
+  <div class="icon icon-sq" style="top:44%;left:55%;" onclick="openWin('ium')"><div class="icon-cover"><div class="ph" style="background:linear-gradient(135deg,#4776e6,#8e54e9);font-size:10px;">SAHARA</div></div><div class="icon-label">Sahara AI</div></div>
+  <div class="icon icon-sq" style="top:47%;left:91%;" onclick="openWin('ium')"><div class="icon-cover"><div class="ph" style="background:linear-gradient(135deg,#232526,#555);font-size:11px;">FOGO</div></div><div class="icon-label">Fogo</div></div>
+  <div class="icon icon-sq" style="top:50%;left:44%;" onclick="openWin('ium')"><div class="icon-cover"><div class="ph" style="background:linear-gradient(135deg,#0d0d2b,#1a1a4e);font-size:8px;">SPACE<br>COIN</div></div><div class="icon-label">SpaceCoin</div></div>
+  <div class="icon icon-sq" style="top:52%;left:72%;" onclick="openWin('outlier')"><div class="icon-cover"><div class="ph" style="background:linear-gradient(135deg,#6a3093,#a044ff);font-size:10px;">POLY<br>GON</div></div><div class="icon-label">Polygon</div></div>
+  <div class="icon icon-land" style="top:54%;left:31%;" onclick="openWin('outlier')"><div class="icon-cover"><div class="ph" style="background:linear-gradient(135deg,#141e30,#243b55);font-size:11px;">NEAR</div></div><div class="icon-label">NEAR</div></div>
+  <div class="icon icon-sq" style="top:57%;left:19%;" onclick="openWin('camelot')"><div class="icon-cover"><div class="ph" style="background:linear-gradient(135deg,#1e3c72,#2a5298);font-size:8px;">ARBI<br>TRUM</div></div><div class="icon-label">Arbitrum</div></div>
+  <div class="icon icon-sq" style="top:62%;left:39%;" onclick="openWin('outlier')"><div class="icon-cover"><div class="ph" style="background:linear-gradient(135deg,#1a0533,#3d0a6e);font-size:12px;">ZK</div></div><div class="icon-label">ZK Base Camp</div></div>
+  <div class="icon icon-sq" style="top:67%;left:54%;" onclick="openWin('ium')"><div class="icon-cover"><div class="ph" style="background:linear-gradient(135deg,#c94b4b,#4b134f);font-size:10px;">TOKEN<br>MKTG</div></div><div class="icon-label">Token Marketing</div></div>
+  <div class="icon icon-sq" style="top:73%;left:47%;" onclick="openWin('fundshing')"><div class="icon-cover"><div class="ph" style="background:linear-gradient(135deg,#355c7d,#6c5b7b);font-size:10px;">MiCA</div></div><div class="icon-label">EU MiCA</div></div>
+  <div class="icon icon-sq" style="top:73%;left:58%;" onclick="openWin('kucoin')"><div class="icon-cover"><div class="ph" style="background:linear-gradient(135deg,#134e5e,#71b280);font-size:9px;">TRAVEL<br>RULE</div></div><div class="icon-label">Travel Rule</div></div>
+  <div class="icon icon-sq" style="top:68%;left:25%;" onclick="openWin('ium')"><div class="icon-cover"><div class="ph" style="background:linear-gradient(135deg,#2d3436,#636e72);font-size:9px;">NAVER<br>SEO</div></div><div class="icon-label">Naver SEO</div></div>
+</div>
+
+<!-- ═══ DOCK ═══ -->
+<div class="dock-wrap"><div class="dock">
+  <div class="dock-group">
+    <div class="dock-icon" data-tip="Binance" onclick="window.open('https://www.binance.com','_blank')"><div style="width:100%;height:100%;border-radius:10px;background:#1E2026;display:flex;align-items:center;justify-content:center;"><svg width="24" height="24" viewBox="0 0 2500 2500"><path fill="#F3BA2F" d="M764.48,1050.52,1250,565l485.75,485.73,282.5-282.5L1250,0,482,768l282.49,282.5M0,1250,282.51,967.45,565,1249.94,282.49,1532.45Zm764.48,199.51L1250,1935l485.74-485.72,282.65,282.35-.14.15L1250,2500,482,1732l-.4-.4,282.91-282.12M1935,1250.12l282.51-282.51L2500,1250.1,2217.5,1532.61Z"/><path fill="#F3BA2F" d="M1536.52,1249.85h.12L1250,963.19,1038.13,1175l-24.34,24.35-50.2,50.21-.4.39.4.41L1250,1536.81l286.66-286.66.14-.16-.26-.14"/></svg></div></div>
+    <div class="dock-icon" data-tip="Dune Analytics" onclick="window.open('https://dune.com','_blank')"><div style="width:100%;height:100%;border-radius:10px;background:#1A1B26;display:flex;align-items:center;justify-content:center;"><svg width="24" height="24" viewBox="0 0 1802 1802"><path fill="#F56B2A" d="M1801.21 893.928C1803.88 1249.56 1594.22 1588.02 1245.43 1732.49C896.636 1876.97 509.055 1785.9 259.473 1532.54L1801.21 893.928Z"/><path fill="#F56B2A" d="M556.599 69.5106C1015.82-120.703 1542.29 97.3687 1732.51 556.587C1762.3 628.516 1782.07 702.097 1792.48 775.776L182.101 1442.81C137.359 1383.36 99.3163 1317.35 69.5225 1245.42C-120.692 786.197 97.3793 259.726 556.599 69.5106Z"/></svg></div></div>
+    <div class="dock-icon" data-tip="CoinMarketCap" onclick="window.open('https://coinmarketcap.com','_blank')"><div style="width:100%;height:100%;border-radius:10px;background:#3861FB;display:flex;align-items:center;justify-content:center;"><svg width="24" height="24" viewBox="0 0 76.52 77.67"><path fill="#fff" d="m66.54 46.41a4.09 4.09 0 0 1 -6.13.61 10.29 10.29 0 0 1 -2.94-7.56v-6.15a4.17 4.17 0 0 0 -4.59-3.72 5.72 5.72 0 0 0 -5 3.89l-3.55 10.19v-12.1a3.89 3.89 0 0 0 -2.71-4 4 4 0 0 0 -4.73 1.82l-9.33 15.31a25.53 25.53 0 0 1 -3-12.43 25.58 25.58 0 0 1 51.12-.91v.17l.09 1.59a8.14 8.14 0 0 1 -4.09 7.56zm7.55-8.93-.09-1.67a30.73 30.73 0 1 0 -15.63 27.31 2.31 2.31 0 0 0 -2.28-4 26.07 26.07 0 0 1 -13.07 2.77c-1 0-2-.06-2.94-.16l10.59-17.38v9.29c0 3.77 1.48 5.54 3.24 6.07s3.83-.08 5.58-3.29l3.89-7.28a13.73 13.73 0 0 0 4.14 8.24 7.22 7.22 0 0 0 7.47 1.37c3.44-1.46 5.56-5.07 5.56-9.59zm-46.09 13.11a26 26 0 0 1 -8.57-8.14l7.43-12.19v12.38c0 3.14.81 5.73 2.42 7.4a25.35 25.35 0 0 1 -1.28.55z"/></svg></div></div>
+    <div class="dock-icon" data-tip="⚠️" onclick="openError()"><img src="https://framerusercontent.com/images/BSPnJPSH4K1WxhDJJbEfUgT7U.png" alt=""></div>
+  </div>
+  <div class="dock-sep"></div>
+  <div class="dock-group">
+    <div class="dock-icon" data-tip="Notes" onclick="openNotes()"><img src="https://framerusercontent.com/images/es0axIAu0guUZSRBu6xvsteey8w.png" alt=""></div>
+    <div class="dock-icon" data-tip="Gallery" onclick="openNotes('interests')"><img src="https://framerusercontent.com/images/yNLcekVy7df0d4hAoz6dZR8s.png" alt=""></div>
+  </div>
+  <div class="dock-sep"></div>
+  <div class="dock-group">
+    <div class="dock-icon" data-tip="Telegram" onclick="window.open('https://t.me/','_blank')"><img src="https://framerusercontent.com/images/fZcO2HO3MMDvuS9IcWLgq5MyMc.png" alt=""></div>
+    <div class="dock-icon" data-tip="Email" onclick="window.location.href='mailto:gmlwns970531@gmail.com'"><img src="https://framerusercontent.com/images/4ZZQ6ZFOyrBZ3TXhVZjMFK7zbGk.png" alt=""></div>
+  </div>
+  <div class="dock-sep"></div>
+  <div class="dock-icon" data-tip="LinkedIn" onclick="window.open('https://linkedin.com','_blank')"><img src="https://framerusercontent.com/images/Hfn1FB5V1VnB099tUlAIyjV1tC4.png" alt=""></div>
+</div></div>
+
+<!-- ═══ WINDOWS (float on desktop, multi-window) ═══ -->
+
+<!-- ium Labs -->
+<div class="info-win" id="w-ium" style="top:18%;left:8%;">
+  <div class="info-top">
+    <div class="info-top-row">
+      <div class="info-dots"><div class="info-dot dot-red" onclick="closeWin('w-ium')"></div><div class="info-dot dot-yellow"></div><div class="info-dot dot-green"></div></div>
+      <div class="info-top-title">Information about: ium Labs</div>
+    </div>
+    <div class="info-sep"></div>
+  </div>
+  <div class="info-scroll"><div class="info-body">
+    <div class="info-header">
+      <div class="info-icon"><div class="ph" style="background:linear-gradient(135deg,#4a00e0,#8e2de2);">iL</div></div>
+      <div class="info-titles"><div class="info-name">ium Labs</div><div class="info-sub">Chief Marketing Officer</div></div>
+    </div>
+    <div class="info-desc-box"><div class="info-desc">Built Korea GTM agency practice from zero to $1.2M+ ARR. Full P&L ownership over $2M+ annual execution budget. Scaled from 3 to 18 active protocol clients in 8 months, built 12-person delivery org.
+
+Led end-to-end Korea GTM across 18+ Web3 protocol launches. Generated 130K+ monthly organic sessions via Naver/Google SEO.</div></div>
+    <div class="info-section"><svg class="info-chevron" viewBox="0 0 9 4.5"><path d="M 0 0 L 4.5 4.5 L 9 0" stroke="#AAA" fill="none" stroke-width="1.2"/></svg><span class="info-section-label">Details:</span></div>
+    <div class="info-detail-row"><span class="info-detail-label">Type:</span><span class="info-detail-value">GTM Agency > Korea Market Entry > P&L</span></div>
+    <div class="info-section"><svg class="info-chevron" viewBox="0 0 9 4.5"><path d="M 0 0 L 4.5 4.5 L 9 0" stroke="#AAA" fill="none" stroke-width="1.2"/></svg><span class="info-section-label">Preview:</span></div>
+    <div class="info-photos">
+      <div class="info-photo"><div class="ph" style="background:linear-gradient(135deg,#4a00e0,#8e2de2);">💡 Add image</div></div>
+      <div class="info-photo-row">
+        <div class="info-photo"><div class="ph" style="background:linear-gradient(135deg,#5a10f0,#9e3df2);">💡</div></div>
+        <div class="info-photo"><div class="ph" style="background:linear-gradient(135deg,#3a00d0,#7e1dc2);">💡</div></div>
+      </div>
+    </div>
+    <div class="info-section"><svg class="info-chevron" viewBox="0 0 9 4.5"><path d="M 0 0 L 4.5 4.5 L 9 0" stroke="#AAA" fill="none" stroke-width="1.2"/></svg><span class="info-section-label">Credits:</span></div>
+    <div class="info-detail-row"><span class="info-detail-label">Role:</span><span class="info-detail-value">CMO, Korea GTM</span></div>
+  </div></div>
+</div>
+
+<!-- KuCoin -->
+<div class="info-win" id="w-kucoin" style="top:12%;left:15%;">
+  <div class="info-top">
+    <div class="info-top-row">
+      <div class="info-dots"><div class="info-dot dot-red" onclick="closeWin('w-kucoin')"></div><div class="info-dot dot-yellow"></div><div class="info-dot dot-green"></div></div>
+      <div class="info-top-title">Information about: KuCoin Korea</div>
+    </div>
+    <div class="info-sep"></div>
+  </div>
+  <div class="info-scroll"><div class="info-body">
+    <div class="info-header">
+      <div class="info-icon"><div class="ph" style="background:linear-gradient(135deg,#00b09b,#2ecc71);">KC</div></div>
+      <div class="info-titles"><div class="info-name">KuCoin</div><div class="info-sub">Korea Business Development Lead</div></div>
+    </div>
+    <div class="info-desc-box"><div class="info-desc">Spearheaded Korea market re-entry under Travel Rule constraints. Designed compliance-aligned BD and growth framework navigating VASP registration and KoFIU reporting.
+
+Built partner pipeline of 160+ affiliates, DeFi communities, KOL networks within ~12 weeks.</div></div>
+    <div class="info-section"><svg class="info-chevron" viewBox="0 0 9 4.5"><path d="M 0 0 L 4.5 4.5 L 9 0" stroke="#AAA" fill="none" stroke-width="1.2"/></svg><span class="info-section-label">Details:</span></div>
+    <div class="info-detail-row"><span class="info-detail-label">Type:</span><span class="info-detail-value">CEX > Business Development > Compliance</span></div>
+    <div class="info-section"><svg class="info-chevron" viewBox="0 0 9 4.5"><path d="M 0 0 L 4.5 4.5 L 9 0" stroke="#AAA" fill="none" stroke-width="1.2"/></svg><span class="info-section-label">Preview:</span></div>
+    <div class="info-photos">
+      <div class="info-photo"><div class="ph" style="background:linear-gradient(135deg,#00b09b,#2ecc71);">💡 Add image</div></div>
+      <div class="info-photo-row">
+        <div class="info-photo"><div class="ph" style="background:linear-gradient(135deg,#00c0ab,#3edc81);">💡</div></div>
+        <div class="info-photo"><div class="ph" style="background:linear-gradient(135deg,#00a08b,#1ebc61);">💡</div></div>
+      </div>
+    </div>
+  </div></div>
+</div>
+
+<!-- Camelot -->
+<div class="info-win" id="w-camelot" style="top:15%;left:22%;">
+  <div class="info-top">
+    <div class="info-top-row">
+      <div class="info-dots"><div class="info-dot dot-red" onclick="closeWin('w-camelot')"></div><div class="info-dot dot-yellow"></div><div class="info-dot dot-green"></div></div>
+      <div class="info-top-title">Information about: Camelot DEX</div>
+    </div>
+    <div class="info-sep"></div>
+  </div>
+  <div class="info-scroll"><div class="info-body">
+    <div class="info-header">
+      <div class="info-icon"><div class="ph" style="background:linear-gradient(135deg,#f2994a,#f2c94c);">CD</div></div>
+      <div class="info-titles"><div class="info-name">Camelot DEX</div><div class="info-sub">Growth Lead</div></div>
+    </div>
+    <div class="info-desc-box"><div class="info-desc">Owned APAC growth for the largest native DEX on Arbitrum with $30B+ cumulative trading volume and 75+ integrated partners.
+
+Drove $100M+ in liquidity deposits through bootstrapping programs and ecosystem BD. Built APAC GTM across Korea, Japan, and Vietnam.</div></div>
+    <div class="info-section"><svg class="info-chevron" viewBox="0 0 9 4.5"><path d="M 0 0 L 4.5 4.5 L 9 0" stroke="#AAA" fill="none" stroke-width="1.2"/></svg><span class="info-section-label">Details:</span></div>
+    <div class="info-detail-row"><span class="info-detail-label">Type:</span><span class="info-detail-value">DeFi > Growth > Liquidity</span></div>
+    <div class="info-section"><svg class="info-chevron" viewBox="0 0 9 4.5"><path d="M 0 0 L 4.5 4.5 L 9 0" stroke="#AAA" fill="none" stroke-width="1.2"/></svg><span class="info-section-label">Preview:</span></div>
+    <div class="info-photos">
+      <div class="info-photo"><div class="ph" style="background:linear-gradient(135deg,#f2994a,#f2c94c);">💡 Add image</div></div>
+      <div class="info-photo-row">
+        <div class="info-photo"><div class="ph" style="background:linear-gradient(135deg,#f2a95a,#f2d95c);">💡</div></div>
+        <div class="info-photo"><div class="ph" style="background:linear-gradient(135deg,#e2893a,#e2b93c);">💡</div></div>
+      </div>
+    </div>
+  </div></div>
+</div>
+
+<!-- Outlier Ventures -->
+<div class="info-win" id="w-outlier" style="top:10%;left:12%;">
+  <div class="info-top">
+    <div class="info-top-row">
+      <div class="info-dots"><div class="info-dot dot-red" onclick="closeWin('w-outlier')"></div><div class="info-dot dot-yellow"></div><div class="info-dot dot-green"></div></div>
+      <div class="info-top-title">Information about: Outlier Ventures</div>
+    </div>
+    <div class="info-sep"></div>
+  </div>
+  <div class="info-scroll"><div class="info-body">
+    <div class="info-header">
+      <div class="info-icon"><div class="ph" style="background:linear-gradient(135deg,#7f00ff,#e100ff);">OV</div></div>
+      <div class="info-titles"><div class="info-name">Outlier Ventures</div><div class="info-sub">Investment Manager</div></div>
+    </div>
+    <div class="info-desc-box"><div class="info-desc">Led investment thesis development across DeFi, infrastructure, and token design verticals at one of the world's leading Web3 accelerators.
+
+Managed 10–17 startups per cohort across Polygon, NEAR, Filecoin/IPFS, ZK programs. Built sourcing network of 100+ founders and VCs.</div></div>
+    <div class="info-section"><svg class="info-chevron" viewBox="0 0 9 4.5"><path d="M 0 0 L 4.5 4.5 L 9 0" stroke="#AAA" fill="none" stroke-width="1.2"/></svg><span class="info-section-label">Details:</span></div>
+    <div class="info-detail-row"><span class="info-detail-label">Type:</span><span class="info-detail-value">Venture > Investment > Accelerator</span></div>
+    <div class="info-section"><svg class="info-chevron" viewBox="0 0 9 4.5"><path d="M 0 0 L 4.5 4.5 L 9 0" stroke="#AAA" fill="none" stroke-width="1.2"/></svg><span class="info-section-label">Preview:</span></div>
+    <div class="info-photos">
+      <div class="info-photo"><div class="ph" style="background:linear-gradient(135deg,#7f00ff,#e100ff);">💡 Add image</div></div>
+      <div class="info-photo-row">
+        <div class="info-photo"><div class="ph" style="background:linear-gradient(135deg,#8f10ff,#f110ff);">💡</div></div>
+        <div class="info-photo"><div class="ph" style="background:linear-gradient(135deg,#6f00ef,#d100ef);">💡</div></div>
+      </div>
+    </div>
+  </div></div>
+</div>
+
+<!-- Fundshing -->
+<div class="info-win" id="w-fundshing" style="top:20%;left:18%;">
+  <div class="info-top">
+    <div class="info-top-row">
+      <div class="info-dots"><div class="info-dot dot-red" onclick="closeWin('w-fundshing')"></div><div class="info-dot dot-yellow"></div><div class="info-dot dot-green"></div></div>
+      <div class="info-top-title">Information about: Fundshing</div>
+    </div>
+    <div class="info-sep"></div>
+  </div>
+  <div class="info-scroll"><div class="info-body">
+    <div class="info-header">
+      <div class="info-icon"><div class="ph" style="background:linear-gradient(135deg,#0052d4,#4364f7);">FS</div></div>
+      <div class="info-titles"><div class="info-name">Fundshing</div><div class="info-sub">Senior Asset Consultant</div></div>
+    </div>
+    <div class="info-desc-box"><div class="info-desc">Led institutional advisory for a regulated RWA tokenization platform. Built qualified prospect pipeline of 20+ counterparties including asset managers, family offices, and regulated funds.
+
+Developed distribution-focused GTM playbook aligned with EU MiCA.</div></div>
+    <div class="info-section"><svg class="info-chevron" viewBox="0 0 9 4.5"><path d="M 0 0 L 4.5 4.5 L 9 0" stroke="#AAA" fill="none" stroke-width="1.2"/></svg><span class="info-section-label">Details:</span></div>
+    <div class="info-detail-row"><span class="info-detail-label">Type:</span><span class="info-detail-value">RWA > Institutional Advisory > Compliance</span></div>
+    <div class="info-section"><svg class="info-chevron" viewBox="0 0 9 4.5"><path d="M 0 0 L 4.5 4.5 L 9 0" stroke="#AAA" fill="none" stroke-width="1.2"/></svg><span class="info-section-label">Preview:</span></div>
+    <div class="info-photos">
+      <div class="info-photo"><div class="ph" style="background:linear-gradient(135deg,#0052d4,#4364f7);">💡 Add image</div></div>
+    </div>
+  </div></div>
+</div>
+
+<!-- CEX Listings -->
+<div class="info-win" id="w-cex" style="top:14%;left:25%;">
+  <div class="info-top">
+    <div class="info-top-row">
+      <div class="info-dots"><div class="info-dot dot-red" onclick="closeWin('w-cex')"></div><div class="info-dot dot-yellow"></div><div class="info-dot dot-green"></div></div>
+      <div class="info-top-title">Information about: CEX Listings</div>
+    </div>
+    <div class="info-sep"></div>
+  </div>
+  <div class="info-scroll"><div class="info-body">
+    <div class="info-header">
+      <div class="info-icon"><div class="ph" style="background:linear-gradient(135deg,#fc4a1a,#f7b733);font-size:18px;">⬆</div></div>
+      <div class="info-titles"><div class="info-name">Korea CEX Listings</div><div class="info-sub">Upbit · Bithumb · 5 Token Launches</div></div>
+    </div>
+    <div class="info-desc-box"><div class="info-desc">Coordinated Korea CEX listing marketing for Peaq, Sahara AI, Kite, SpaceCoin, and Fogo. Managed Upbit/Bithumb listing workflows, localized listing narratives, and facilitated market-making readiness.</div></div>
+    <div class="info-section"><svg class="info-chevron" viewBox="0 0 9 4.5"><path d="M 0 0 L 4.5 4.5 L 9 0" stroke="#AAA" fill="none" stroke-width="1.2"/></svg><span class="info-section-label">Details:</span></div>
+    <div class="info-detail-row"><span class="info-detail-label">Type:</span><span class="info-detail-value">CEX Listing > Marketing > Narrative</span></div>
+    <div class="info-section"><svg class="info-chevron" viewBox="0 0 9 4.5"><path d="M 0 0 L 4.5 4.5 L 9 0" stroke="#AAA" fill="none" stroke-width="1.2"/></svg><span class="info-section-label">Preview:</span></div>
+    <div class="info-photos">
+      <div class="info-photo"><div class="ph" style="background:linear-gradient(135deg,#fc4a1a,#f7b733);">💡 Add image</div></div>
+    </div>
+  </div></div>
+</div>
+
+<!-- KATUSA -->
+<div class="info-win" id="w-katusa" style="top:16%;left:20%;">
+  <div class="info-top">
+    <div class="info-top-row">
+      <div class="info-dots"><div class="info-dot dot-red" onclick="closeWin('w-katusa')"></div><div class="info-dot dot-yellow"></div><div class="info-dot dot-green"></div></div>
+      <div class="info-top-title">Information about: KATUSA</div>
+    </div>
+    <div class="info-sep"></div>
+  </div>
+  <div class="info-scroll"><div class="info-body">
+    <div class="info-header">
+      <div class="info-icon"><div class="ph" style="background:linear-gradient(135deg,#2c3e50,#4ca1af);font-size:18px;">🎖</div></div>
+      <div class="info-titles"><div class="info-name">US 8th Army KATUSA</div><div class="info-sub">Sergeant (E-5)</div></div>
+    </div>
+    <div class="info-desc-box"><div class="info-desc">Served as bilingual liaison between Korean and US military units. Managed cross-functional communications, coordinated joint operations logistics, and led a 4-person signals team supporting battalion-level exercises.</div></div>
+    <div class="info-section"><svg class="info-chevron" viewBox="0 0 9 4.5"><path d="M 0 0 L 4.5 4.5 L 9 0" stroke="#AAA" fill="none" stroke-width="1.2"/></svg><span class="info-section-label">Details:</span></div>
+    <div class="info-detail-row"><span class="info-detail-label">Type:</span><span class="info-detail-value">Military > Operations > Leadership</span></div>
+  </div></div>
+</div>
+
+<!-- ═══ NOTES ═══ -->
+<div class="notes-win" id="w-notes" style="top:10%;left:10%;">
+  <div class="info-top">
+    <div class="info-top-row">
+      <div class="info-dots"><div class="info-dot dot-red" onclick="closeWin('w-notes')"></div><div class="info-dot dot-yellow"></div><div class="info-dot dot-green"></div></div>
+      <div class="info-top-title">Information about: John Heejun Lee, gmlwns970531@gmail.com</div>
+    </div>
+    <div class="info-sep"></div>
+  </div>
+  <div class="notes-layout">
+    <div class="notes-sidebar">
+      <button class="notes-tab active" onclick="switchTab('aboutme')"><span>About me</span><span class="notes-tab-count">18</span></button>
+      <button class="notes-tab" onclick="switchTab('cv')"><span>CV</span><span class="notes-tab-count">48</span></button>
+      <button class="notes-tab" onclick="switchTab('interests')"><span>Interests</span><span class="notes-tab-count">∞</span></button>
+    </div>
+    <div class="notes-scroll"><div class="notes-body">
+      <div class="notes-panel active" id="panel-aboutme">
+        <div class="about-bio">Web3 GTM Strategist, Korea Market Expert, and Business Developer — but honestly, I do way more than that... To put it simply, I bring global protocols to life in the Korean market through strategy, execution, and everything that makes a successful launch come together in the end.</div>
+        <div class="about-section-label">I can do...</div>
+        <div class="skill-item"><span class="skill-check">🟡</span>Korea GTM & Market Entry</div>
+        <div class="skill-item"><span class="skill-check">🟠</span>CEX Listing Strategy (Upbit, Bithumb)</div>
+        <div class="skill-item"><span class="skill-check">🟡</span>KOL Network Activation</div>
+        <div class="skill-item"><span class="skill-check">🟠</span>Narrative Localization & Media</div>
+        <div class="skill-item"><span class="skill-check">🟡</span>P&L Ownership & Team Building</div>
+        <div class="skill-item"><span class="skill-check">🟠</span>Venture & Investment Analysis</div>
+        <div class="skill-item"><span class="skill-check">🟡</span>DeFi Liquidity & Growth</div>
+        <div class="skill-item"><span class="skill-check">🟠</span>Community & Ecosystem BD</div>
+        <div class="skill-item"><span class="skill-check">🟡</span>Token Launch Marketing</div>
+        <div class="skill-item"><span class="skill-check">🟠</span>Naver/Google SEO</div>
+        <div class="skill-item"><span class="skill-check">🟡</span>KOL/Influencer Campaigns</div>
+        <div class="skill-item"><span class="skill-check">🟠</span>Compliance & VASP/Travel Rule</div>
+        <div class="skill-item"><span class="skill-check">🟡</span>Institutional BD & Advisory</div>
+        <div class="skill-item"><span class="skill-check">🟠</span>RWA & MiCA Alignment</div>
+        <div class="skill-item"><span class="skill-check">🟡</span>Partner Network Development</div>
+        <div class="skill-item"><span class="skill-check">🟠</span>Investor Relations</div>
+        <div class="skill-item"><span class="skill-check">🟡</span>Event Planning & Activations</div>
+        <div class="skill-item"><span class="skill-check">🟠</span>Cross-cultural Communication</div>
+      </div>
+      <div class="notes-panel" id="panel-cv">
+        <div class="cv-section-title">Experience</div>
+        <div class="cv-entry"><div class="cv-year">2025 —</div><div><div class="cv-role">Chief Marketing Officer</div><div class="cv-company">ium Labs</div></div></div>
+        <div class="cv-entry"><div class="cv-year">2025</div><div><div class="cv-role">Korea BD Lead</div><div class="cv-company">KuCoin</div></div></div>
+        <div class="cv-entry"><div class="cv-year">2024</div><div><div class="cv-role">Senior Asset Consultant</div><div class="cv-company">Fundshing</div></div></div>
+        <div class="cv-entry"><div class="cv-year">2023</div><div><div class="cv-role">Growth Lead</div><div class="cv-company">Camelot DEX</div></div></div>
+        <div class="cv-entry"><div class="cv-year">2021</div><div><div class="cv-role">Investment Manager</div><div class="cv-company">Outlier Ventures</div></div></div>
+        <div class="cv-entry"><div class="cv-year">2017</div><div><div class="cv-role">Sergeant (E-5)</div><div class="cv-company">US 8th Army KATUSA</div></div></div>
+        <div class="cv-section-title">Education</div>
+        <div class="cv-entry"><div class="cv-year">2020</div><div><div class="cv-role">Business Economics & Management</div><div class="cv-company">University of Exeter, UK</div></div></div>
+        <div class="cv-section-title">Languages</div>
+        <div class="cv-entry"><div class="cv-year"></div><div><div class="cv-role">Korean (Native) · English (Fluent) · Japanese (Conversational)</div></div></div>
+        <div class="cv-section-title">Co-worked with</div>
+        <div class="cv-clients">
+          <div class="cv-client" style="background:linear-gradient(135deg,#e44d26,#ff6347);">APTOS</div>
+          <div class="cv-client" style="background:linear-gradient(135deg,#11998e,#38ef7d);">PEAQ</div>
+          <div class="cv-client" style="background:linear-gradient(135deg,#4776e6,#8e54e9);font-size:6px;">SAHARA</div>
+          <div class="cv-client" style="background:linear-gradient(135deg,#ff416c,#ff4b2b);">KITE</div>
+          <div class="cv-client" style="background:linear-gradient(135deg,#232526,#555);">FOGO</div>
+          <div class="cv-client" style="background:linear-gradient(135deg,#0d0d2b,#1a1a4e);font-size:5px;">SPACE</div>
+          <div class="cv-client" style="background:linear-gradient(135deg,#1e3c72,#2a5298);font-size:5px;">ARBTM</div>
+          <div class="cv-client" style="background:linear-gradient(135deg,#6a3093,#a044ff);font-size:5px;">PLYGN</div>
+          <div class="cv-client" style="background:linear-gradient(135deg,#141e30,#243b55);">NEAR</div>
+          <div class="cv-client" style="background:linear-gradient(135deg,#1a0533,#3d0a6e);">ZK</div>
+          <div class="cv-client" style="background:linear-gradient(135deg,#f2994a,#f2c94c);">CMLT</div>
+          <div class="cv-client" style="background:linear-gradient(135deg,#0052d4,#4364f7);">FND</div>
+        </div>
+      </div>
+      <div class="notes-panel" id="panel-interests">
+        <div class="interests-grid">
+          <div class="interest-item"><div class="ph" style="background:linear-gradient(135deg,#2c3e50,#3498db);">🏔</div><div class="interest-caption">Hiking</div></div>
+          <div class="interest-item"><div class="ph" style="background:linear-gradient(135deg,#1a1a2e,#e94560);">🎵</div><div class="interest-caption">Music</div></div>
+          <div class="interest-item"><div class="ph" style="background:linear-gradient(135deg,#0f3443,#34e89e);">🍜</div><div class="interest-caption">Food</div></div>
+          <div class="interest-item"><div class="ph" style="background:linear-gradient(135deg,#c94b4b,#4b134f);">📸</div><div class="interest-caption">Photography</div></div>
+          <div class="interest-item"><div class="ph" style="background:linear-gradient(135deg,#373b44,#4286f4);">✈️</div><div class="interest-caption">Travel</div></div>
+          <div class="interest-item"><div class="ph" style="background:linear-gradient(135deg,#834d9b,#d04ed6);">🎮</div><div class="interest-caption">Gaming</div></div>
+        </div>
+      </div>
+    </div></div>
+  </div>
+</div>
+
+<!-- ═══ ERROR ═══ -->
+<div class="error-dialog" id="w-error" style="top:30%;left:35%;">
+  <div class="error-icon-wrap"><img src="https://framerusercontent.com/images/BSPnJPSH4K1WxhDJJbEfUgT7U.png" alt=""></div>
+  <div class="error-title">Adobe Creative Cloud</div>
+  <div class="error-msg">Sorry, your free trial of "Being Mid at Web3" has expired.<br><br>John Heejun Lee's portfolio was too good and has crashed your expectations.</div>
+  <div class="error-btns">
+    <button class="err-btn secondary" onclick="closeWin('w-error')">Not Now</button>
+    <button class="err-btn" onclick="window.location.href='mailto:gmlwns970531@gmail.com'">Hire John</button>
+  </div>
+</div>
+
+<script>
+let topZ = 100;
+let winCount = 0; // offset each new window slightly
+
+// ─── OPEN WINDOWS (multi-window, no overlay) ───
+function openWin(id) {
+  const w = document.getElementById('w-' + id);
+  if (!w) return;
+  // If already open, just bring to front
+  if (w.style.display === 'flex') { w.style.zIndex = ++topZ; return; }
+  // Offset each new window so they cascade
+  winCount++;
+  const offsetX = (winCount % 6) * 30;
+  const offsetY = (winCount % 6) * 25;
+  w.style.top = (10 + offsetY) + '%';
+  w.style.left = (8 + offsetX / 5) + '%';
+  w.style.transform = 'none';
+  w.style.display = 'flex';
+  w.style.zIndex = ++topZ;
+}
+
+function openNotes(tab) {
+  const w = document.getElementById('w-notes');
+  if (w.style.display === 'flex') { w.style.zIndex = ++topZ; if (tab) switchTab(tab); return; }
+  w.style.display = 'flex';
+  w.style.zIndex = ++topZ;
+  if (tab) switchTab(tab);
+}
+
+function openError() {
+  const w = document.getElementById('w-error');
+  w.style.display = 'block';
+  w.style.zIndex = ++topZ;
+}
+
+// ─── CLOSE individual window (red dot) ───
+function closeWin(id) {
+  document.getElementById(id).style.display = 'none';
+}
+
+// ─── TABS ───
+function switchTab(id) {
+  document.querySelectorAll('.notes-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.notes-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  const map = { aboutme: 0, cv: 1, interests: 2 };
+  document.querySelectorAll('.notes-tab')[map[id]].classList.add('active');
+}
+
+// ─── DRAG (titlebar only) ───
+let dEl, dOx, dOy;
+document.querySelectorAll('.info-top').forEach(bar => {
+  bar.addEventListener('mousedown', e => {
+    if (e.target.classList.contains('info-dot')) return;
+    dEl = bar.closest('.info-win,.notes-win');
+    if (!dEl) return;
+    const r = dEl.getBoundingClientRect();
+    dOx = e.clientX - r.left; dOy = e.clientY - r.top;
+    dEl.style.zIndex = ++topZ;
+    e.preventDefault();
+  });
+});
+document.addEventListener('mousemove', e => {
+  if (!dEl) return;
+  dEl.style.left = (e.clientX - dOx) + 'px';
+  dEl.style.top = (e.clientY - dOy) + 'px';
+  dEl.style.transform = 'none';
+});
+document.addEventListener('mouseup', () => { dEl = null; });
+
+// ─── BRING TO FRONT on click ───
+document.querySelectorAll('.info-win,.notes-win,.error-dialog').forEach(w => {
+  w.addEventListener('mousedown', () => { w.style.zIndex = ++topZ; });
+});
+
+// ─── ESC closes all ───
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.info-win,.notes-win,.error-dialog').forEach(w => w.style.display = 'none');
+  }
+});
+</script>
+</body>
+</html>
